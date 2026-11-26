@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Bàn Nghề</title>
+  <meta name="description" content="Trắc nghiệm sở thích, tính cách, năng lực cho học sinh THPT và danh mục 77 nghề kèm lương, xu hướng, nguồn số liệu để tự kiểm tra.">
+  <meta name="theme-color" content="#2a1a63">
+  <meta property="og:title" content="La Bàn Nghề">
+  <meta property="og:description" content="Ba bài trắc nghiệm ngắn, không có đáp án sai. Sau đó xem 77 nghề với lương thật, xu hướng thật và nguồn để tự kiểm tra.">
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Compass/3D/compass_3d.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Áp dụng giao diện sáng/tối đã lưu trước khi vẽ trang, tránh nháy màu.
+    try { var t = localStorage.getItem('labannghe:theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#app">Bỏ qua thanh điều hướng</a>
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="logo" href="#/" aria-label="La Bàn Nghề, về trang đầu">
+        <img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Compass/3D/compass_3d.png" alt="" width="34" height="34">
+        <span>La Bàn <em>Nghề</em></span>
+      </a>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="#/" data-nav="home">Trắc nghiệm</a>
+        <a href="#/ket-qua" data-nav="ket-qua">Kết quả</a>
+        <a href="#/nghe" data-nav="nghe">Danh mục nghề</a>
+        <a href="#/thi-truong" data-nav="thi-truong">Thị trường</a>
+        <a href="#/doc-so-lieu" data-nav="doc-so-lieu">Đọc số liệu</a>
+      </nav>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng / tối (bảng đen)">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <p><strong>La Bàn Nghề</strong> · số liệu cập nhật ngày 26/11/2026 · kết quả chỉ lưu trên máy của bạn, không gửi đi đâu.</p>
+      <p class="foot-small">Trang này có dùng thông tin từ O*NET OnLine của Bộ Lao động Mỹ (USDOL/ETA), theo giấy phép CC BY 4.0, đã được dịch và chỉnh sửa; USDOL/ETA không kiểm duyệt hay xác nhận các chỉnh sửa này. O*NET® là nhãn hiệu của USDOL/ETA. Xem <a href="#/phuong-phap">nguồn, giấy phép và phương pháp</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
