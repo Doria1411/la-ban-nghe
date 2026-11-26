@@ -92,7 +92,7 @@ export const JOBS = [
     ],
     outlook: 'on',
     ev: [{ d: '~', src: 'wef', text: 'Công nhân xây dựng nằm trong nhóm nghề tăng nhiều nhất về số người trên thế giới (đây là công nhân, không phải kỹ sư).' }, US('Tại Mỹ, dự báo tăng nhanh hơn mức trung bình.')],
-    note: 'Nhu cầu ngành xây dựng lên xuống theo chu kỳ đầu tư công và bất động sản, nên nên xem tin tuyển dụng thực tế ở thời điểm bạn tốt nghiệp.',
+    note: 'Nhu cầu ngành xây dựng lên xuống theo chu kỳ đầu tư công và bất động sản, vì vậy hãy xem tin tuyển dụng thực tế vào thời điểm bạn sắp tốt nghiệp.',
   },
   {
     id: 'nang-luong-tai-tao', name: 'Kỹ thuật viên năng lượng tái tạo', alt: 'điện mặt trời, điện gió', group: 'kythuat', code: 'RC',
@@ -424,7 +424,7 @@ export const JOBS = [
     paths: ['dh'], study: 'Đại học Y khoa 6 năm. Sau khi tốt nghiệp phải thực hành tại cơ sở khám chữa bệnh và đạt kiểm tra đánh giá năng lực mới được cấp giấy phép hành nghề (Luật Khám bệnh, chữa bệnh 2023). Muốn làm chuyên khoa thường học tiếp bác sĩ nội trú hoặc chuyên khoa I, II.',
     salary: [{ src: 'nd161', text: 'Ở bệnh viện công, bác sĩ là viên chức: lương = hệ số × 2,53 triệu. Bác sĩ hạng III mới vào nghề hệ số 2,34, tức khoảng 5,92 triệu/tháng, chưa tính phụ cấp ưu đãi nghề và phụ cấp trực. Ở cơ sở tư nhân, lương do thỏa thuận và chưa có khảo sát công khai đủ tin cậy.' }],
     outlook: 'tang',
-    ev: [{ d: '+', src: 'byt', text: 'Theo Bộ Y tế, giai đoạn 2021–2030 hệ thống y tế cần bổ sung khoảng 173.400 bác sĩ.' }, US('Tại Mỹ, bác sĩ gia đình được dự báo tăng ở mức trung bình.')],
+    ev: [{ d: '+', src: 'ytqh', text: 'Năm 2023 Việt Nam có 12,5 bác sĩ trên 10.000 dân; mục tiêu năm 2030 là 19. Số bác sĩ cần bổ sung giai đoạn 2021–2030 được công bố khác nhau: khoảng 72.000 (năm 2023) hoặc 173.400 (năm 2025).' }, { d: '~', src: 'ytvnp23', text: 'Thứ trưởng Bộ Y tế (10/2023): cần bổ sung khoảng 72.000 bác sĩ đến 2030.' }, { d: '~', src: 'ytld25', text: 'Báo Lao Động dẫn Bộ Y tế (8/2025): cần bổ sung khoảng 173.400 bác sĩ đến 2030.' }, US('Tại Mỹ, bác sĩ gia đình được dự báo tăng ở mức trung bình.')],
   },
   {
     id: 'dieu-duong', name: 'Điều dưỡng', group: 'yte', code: 'SCI',
@@ -438,7 +438,7 @@ export const JOBS = [
     salary: [{ src: 'nd161', text: 'Ở cơ sở y tế công: lương = hệ số theo hạng chức danh × 2,53 triệu, cộng phụ cấp ưu đãi nghề. Chưa có khảo sát lương công khai đủ tin cậy cho khu vực tư nhân.' }],
     outlook: 'tang',
     ev: [
-      { d: '+', src: 'byt', text: 'Theo Bộ Y tế, giai đoạn 2021–2030 cần bổ sung khoảng 313.900 điều dưỡng.' },
+      { d: '+', src: 'ytld25', text: 'Mục tiêu năm 2030 là 33 điều dưỡng trên 10.000 dân. Số điều dưỡng cần bổ sung giai đoạn 2021–2030 được công bố là khoảng 304.000 (năm 2023) hoặc 313.900 (năm 2025); hai con số khá gần nhau.' }, { d: '~', src: 'ytvnp23', text: 'Thứ trưởng Bộ Y tế (10/2023): cần bổ sung khoảng 304.000 điều dưỡng đến 2030.' },
       { d: '+', src: 'wef', text: 'Điều dưỡng thuộc nhóm nghề tăng nhiều nhất về số người trên thế giới, chủ yếu do dân số già đi.' },
       US('Tại Mỹ, dự báo tăng nhanh hơn mức trung bình.'),
     ],

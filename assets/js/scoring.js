@@ -18,7 +18,12 @@ export function scoreHolland(answers) {
   const code = ranked.slice(0, 3).join('');
   const spread = pct[ranked[0]] - pct[ranked[5]];
   const tie = pct[ranked[2]] === pct[ranked[3]];
-  return { pct, ranked, code, spread, tie };
+  // Điểm tương đối: so các nhóm với nhau trong chính người làm bài
+  // (0 = nhóm bạn thích ít nhất, 100 = nhóm bạn thích nhất).
+  const lo = pct[ranked[5]], hi = pct[ranked[0]];
+  const rel = {};
+  RIASEC_ORDER.forEach((t) => { rel[t] = hi > lo ? Math.round(((pct[t] - lo) / (hi - lo)) * 100) : 50; });
+  return { pct, rel, ranked, code, spread, tie };
 }
 
 // ---------- Tính cách (Big Five, IPIP 50) ----------
@@ -73,7 +78,7 @@ export function jobAbilityAreas(job) {
 }
 
 // ---------- Độ phù hợp nghề ----------
-// Sở thích: chữ cái đầu của mã nghề nặng nhất (1; 0,6; 0,35).
+// Sở thích: chữ cái đầu của mã nghề nặng nhất (1; 0,6; 0,35), trộn điểm tuyệt đối với điểm tương đối.
 // Tổng hợp: 60% sở thích, 25% năng lực tự đánh giá, 15% tính cách (qua phẩm chất làm việc của O*NET).
 // Bài nào chưa làm thì bỏ phần đó và chia lại trọng số.
 const POS_W = [1, 0.6, 0.35];
@@ -83,9 +88,12 @@ export function fitJob(job, prof) {
   const why = [];
   if (prof.holland) {
     const letters = job.code.split('');
-    let s = 0, w = 0;
-    letters.forEach((l, i) => { s += POS_W[i] * prof.holland.pct[l]; w += POS_W[i]; });
-    const interest = s / w;
+    let s = 0, r = 0, w = 0;
+    letters.forEach((l, i) => { s += POS_W[i] * prof.holland.pct[l]; r += POS_W[i] * (prof.holland.rel?.[l] ?? prof.holland.pct[l]); w += POS_W[i]; });
+    // Trộn mức thích tuyệt đối với thứ tự ưu tiên của riêng bạn. Khi các nhóm điểm sát nhau,
+    // thứ tự đó kém tin cậy nên được tính ít hơn.
+    const wRel = Math.min(0.5, (prof.holland.spread || 0) / 50);
+    const interest = (1 - wRel) * (s / w) + wRel * (r / w);
     parts.push([0.6, interest]);
     const top = prof.holland.ranked.slice(0, 3);
     const shared = letters.filter((l) => top.includes(l));
@@ -120,4 +128,12 @@ export function rankJobs(jobs, prof) {
     .map((j) => ({ job: j, fit: fitJob(j, prof) }))
     .filter((x) => x.fit)
     .sort((a, b) => b.fit.score - a.fit.score);
+}
+
+// Mức phù hợp bằng lời, để đọc nhanh.
+export function fitTier(score) {
+  if (score >= 75) return { key: 'a', label: 'Rất hợp' };
+  if (score >= 60) return { key: 'b', label: 'Khá hợp' };
+  if (score >= 45) return { key: 'c', label: 'Có thể thử' };
+  return { key: 'd', label: 'Ít điểm chung' };
 }
